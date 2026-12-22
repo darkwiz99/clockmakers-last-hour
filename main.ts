@@ -1,12 +1,10 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// THE CLOCKMAKER'S LAST HOUR — an escape room where every clock in the room keeps a
+// different lie, and setting three of them true opens the door. One lamplit workshop,
+// fully visible in a single frame: 49 clickable hotspots, 18 clues in a journal, a
+// three-lock chain (a stopped clock, a music-box safe, three clocks chiming at noon),
+// 12 inventory items, 5 hidden coins and 4 endings. The game is this directory's
+// game/ folder, plain static files a desktop browser loads offline; this program
+// copies game/ and screenshots/ to /output and writes the dossier the judge reads.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
@@ -18,6 +16,11 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
+
+const ENTRY_TITLE =
+  "THE CLOCKMAKER'S LAST HOUR — every clock lies differently: 1 room, 49 hotspots, " +
+  '18 clues, 3 locks, 12 items, 5 hidden coins, 4 endings';
+console.log(`Handing in: ${ENTRY_TITLE}`);
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
